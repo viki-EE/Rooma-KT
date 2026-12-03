@@ -178,6 +178,20 @@ svg.map{display:block;width:100%;height:auto;border-radius:16px;border:1px solid
 .dlg{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
 .dlg .bx{background:var(--card);border-radius:18px;padding:20px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .dlg p{margin:0 0 4px;font-size:18px;font-weight:700}
+.kw{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
+.kw li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;line-height:1.35}
+.kw li .ic{width:20px;height:20px;padding:3px;border-radius:50%;color:#fff;stroke-width:3.4;margin-top:1px}
+.kw li.y .ic{background:var(--ok)}.kw li.n .ic{background:var(--bad)}.kw li.n{color:var(--mut)}
+.lt2{font-size:20px;line-height:2.4;margin:6px 0 14px}
+.bl{display:inline-block;height:38px;vertical-align:baseline;border:2px solid var(--line);border-radius:9px;background:var(--card);padding:0 8px;font-size:18px;font-weight:700;margin:0 2px;line-height:1}
+.bl:focus{outline:none;border-color:var(--gold)}
+.bl:disabled,.inp:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.bl.y{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.bl.w{border-color:var(--warn);background:var(--warnbg)}
+.bl.n{border-color:var(--bad);background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.cor{font-weight:800;color:var(--ok);margin:0 4px;font-size:17px}
+.ql{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.ql .mk{margin-top:0}
+.mk2{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:40px}.mk2 .ic{width:17px;height:17px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -219,7 +233,7 @@ pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circ
 tag:'<path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4"/>',
 eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
 eyeoff:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/>',
-cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',blank:'<path d="M3 15h4M17 15h4"/><rect x="8.5" y="8" width="7" height="9" rx="1.5"/><path d="M3 19.5h18"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 $$('nav button').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.i)));
 $('#logo').innerHTML=ic('temple');
@@ -277,7 +291,7 @@ const QA=[
 [4,"Miks kiusati kristlasi taga?","<p>Kristlased <b>keeldusid austamast keisrit jumalana</b> ja ohverdamast Rooma jumalatele, seega peeti neid <b>riigi vaenlasteks</b>.</p><p>Nad kogunesid salaja, mis tekitas kahtlusi; neid süüdistati õnnetustes (Nero süüdistas neid Rooma põlengus 64 pKr).</p>"],
 [4,"Mis oli Milano edikt?","<p><b>313 pKr</b> keiser <b>Constantinuse</b> määrus, mis andis <b>usuvabaduse</b> – kristlasi ei kiusatud enam taga.</p><p class=mut>Riigiusuks sai kristlus hiljem, 380 pKr.</p>"],
 [4,"Kes rajas Konstantinoopoli?","<p>Keiser <b>Constantinus Suur</b>, <b>330 pKr</b>, vana kreeka linna Byzantioni kohale <b>Bosporuse väina</b> äärde. Sellest sai uus pealinn (tänapäeval Istanbul).</p>"],
-[4,"Millal jagunes Rooma keisririik kaheks? Nimeta mõlema riigi pealinnad.","<p><b>395 pKr</b>, pärast keiser Theodosiuse surma jagati riik tema poegade vahel.</p><ul class=l><li><b>Lääne-Rooma</b> – pealinn <b>Rooma</b> (keisrid elasid hiljem Ravennas)</li><li><b>Ida-Rooma</b> (Bütsants) – pealinn <b>Konstantinoopol</b></li></ul>"],
+[4,"Millal jagunes Rooma keisririik kaheks? Nimeta mõlema riigi pealinnad.","<p><b>395 pKr</b>, pärast keiser Theodosiuse surma jagati riik tema poegade vahel.</p><ul class=l><li><b>Lääne-Rooma</b> – pealinn <b>Rooma</b> (keisrid elasid tegelikult Milanos, alates 402. aastast Ravennas)</li><li><b>Ida-Rooma</b> (Bütsants) – pealinn <b>Konstantinoopol</b></li></ul>"],
 [4,"Mis oli suur rahvasteränne?","<p><b>4.–6. sajandil</b> toimunud rahvaste liikumine, mille käigus <b>germaani hõimud</b> (goodid, vandaalid, frangid jt) tungisid <b>Rooma aladele</b>.</p><p>Selle vallandas <b>hunnide</b> sissetung Euroopasse (375). 410 rüüstasid läänegoodid Roomat.</p>"],
 [4,"Millal ja kuidas lõppes Lääne-Rooma keisririik?","<p><b>476 pKr</b> kukutas germaani väejuht <b>Odoaker</b> viimase Lääne-Rooma keisri, poisi <b>Romulus Augustuluse</b>.</p><p>Seda peetakse <b>vanaaja lõpuks</b> ja keskaja alguseks. Ida-Rooma püsis veel kuni 1453.</p>"]];
 
@@ -287,7 +301,7 @@ const M=[
 ["Kes olid patriitsid?","Aadel ja rikkad maaomanikud",["Lihtrahvas","Orjad","Provintside elanikud"]],
 ["Kes olid plebeid?","Lihtrahvas, alguses ilma poliitiliste õigusteta",["Aadlikud","Senaatorid","Preestrid"]],
 ["Kus elasid etruskid?","Apenniini poolsaare loodeosas",["Sitsiilias","Kreekas","Põhja-Aafrikas"]],
-["Mida võtsid roomlased etruskidelt üle?","Tähestiku ja templiehituse",["Demokraatia","Kristluse","Kalendri"]],
+["Mida võtsid roomlased etruskidelt üle?","Tähestiku ja templiehituse",["Demokraatia","Kristluse","Olümpiamängud"]],
 ["Kes rajas legendi järgi Rooma?","Romulus",["Augustus","Julius Caesar","Constantinus"],"Tema kaksikvend oli Remus."],
 ["Kuidas valitseti Rooma vabariiki?","Ametnikud, senat ja rahvakoosolek jagasid võimu",["Kuningas üksi","Keiser ja tema perekond","Preestrid"]],
 ["Mis oli vabariigi kõige mõjukam asutus?","Senat",["Rahvakoosolek","Leegion","Foorum"]],
@@ -304,7 +318,7 @@ const M=[
 ["Mille poolest erinesid idaprovintsid läänest?","Rikkamad, rohkem linnu, kreeka keel",["Vaesemad ja maalisemad","Seal räägiti ladina keelt","Seal ei elanud kedagi"]],
 ["Mis olid insulae?","Vaeste mitmekorruselised üürimajad",["Rikaste villad","Templid","Termid"],"Ohud: tulekahjud ja kokkuvarisemine."],
 ["Mis oli domus?","Jõuka roomlase linnamaja siseõuega",["Vaeste üürimaja","Kõigi jumalate tempel","Sõjaväelaager"]],
-["Mis on suurim oht üürimajades?","Tulekahjud ja varisemine",["Üleujutused","Maavärinad iga päev","Hundid"]],
+["Mis on suurim oht üürimajades?","Tulekahjud ja varisemine",["Lumelaviinid","Maavärinad iga päev","Hundid"]],
 ["Mida tähendas „leiba ja tsirkust“?","Rahvale jagati tasuta vilja ja meelelahutust",["Orjad pidid tsirkuses esinema","Leiba müüdi ainult tsirkuses","Senat keelas mängud"]],
 ["Mis juhtus Pompeiga?","Vesuuvi purse mattis linna tuha alla (79 pKr)",["Barbarid hävitasid linna","Linn uppus merre","Keiser põletas linna"]],
 ["Miks on Pompei ajaloolastele oluline?","Tuha all säilis igapäevaelu nagu purske päeval",["Seal sündis Augustus","Seal kirjutati Rooma seadused","Seal asus senat"]],
@@ -349,7 +363,8 @@ const TF=[
 
 
 /* ---------- küsimuste tüübid ---------- */
-const fb=(t,h)=>`<div class="fb ${t}">${ic(t==='ok'?'check':t==='bad'?'x':'warn')}<div>${t==='ok'?'<b>Õige!</b> ':t==='bad'?'<b>Vale.</b> ':''}${h||''}</div></div>`;
+const fbx=(t,h)=>`<div class="fb ${t}">${ic(t==='ok'?'check':t==='bad'?'x':'warn')}<div>${h}</div></div>`;
+const fb=(t,h)=>fbx(t,(t==='ok'?'<b>Õige!</b> ':t==='bad'?'<b>Vale.</b> ':'')+(h||''));
 const optHTML=o=>o.map((t,k)=>`<button class=opt data-n=${k}><span class=lt>${LT[k]}</span><span>${t}</span></button>`).join('');
 function mc(q,r,w,x=''){return{key:'mc:'+q,pts:1,q,a:r,render(el,done){const o=sh([r,...w]);let d=0;
 el.innerHTML=`<h2 class=qh>${q}</h2><div>${optHTML(o)}</div><div class=fbk></div>`;
@@ -374,13 +389,183 @@ $('[data-s]',el).onclick=function(){this.remove();$('textarea',el).readOnly=true
 let d=0;$$('.g3 button',el).forEach(b=>b.onclick=()=>{if(d)return;d=1;b.classList.add('sel');const p=+b.dataset.p;if(p===2&&!S.known.includes(i))S.known.push(i);if(p===0)S.known=S.known.filter(z=>z!==i);save();done(p)})}}}}
 
 const POOLS={
-"Ametid":pair(A,a=>`Mis oli ${a.toLowerCase()} ülesanne?`,b=>`Kelle ülesanne: „${b}“?`),
+"Ametid":pair(A,a=>`Mis oli ${{Konsul:'konsuli',Preetor:'preetori',Tsensor:'tsensori',Rahvatribuun:'rahvatribuuni',Diktaator:'diktaatori'}[a]} ülesanne?`,b=>`Kelle ülesanne: „${b}“?`),
 "Jumalad":[...pair(J.map(x=>[x[0],x[1]]),a=>`Kes on ${a} kreeka mütoloogias?`,b=>`Kes on ${b} Rooma nimega?`),...pair(J.map(x=>[x[0],x[2]]),a=>`Mille jumal oli ${a}?`,b=>`Milline Rooma jumal: ${b}?`)],
-"Ehitised":pair(E,a=>`Mis oli ${a}?`,b=>`Mis ehitis: ${b}?`),
+"Ehitised":pair(E,a=>`Mis ${/d$/.test(a)?'olid':'oli'} ${a}?`,b=>`Mis ehitis: ${b}?`),
 "Aastad":pair(Y,a=>`Mis juhtus ${a}?`,b=>`Millal: ${b}?`),
 "Muu":M.map(m=>mc(...m)),
 "Õige/vale":TF.map(t=>tf(...t))};
 const YRS=Y.map(y=>yr(...y));
+
+/* ---------- kirjutamisharjutused ---------- */
+const shake=t=>{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')};
+/* 2 = täpselt õige, 1 = õige, aga kirjaviga, 0 = vale */
+const match=(v,alts)=>{const a=norm(v);if(!a)return 0;const ns=alts.map(norm);if(ns.includes(a))return 2;
+for(const n of ns){if(n.length>=5&&((a.startsWith(n)&&a.length-n.length<=4)||(n.startsWith(a)&&n.length-a.length<=2&&a.length>=5)))return 2;
+if(n.length>=4&&(' '+a+' ').includes(' '+n+' '))return 2}
+for(const n of ns){const tol=n.length>=7?2:n.length>=4?1:0;if(tol&&lev(a,n)<=tol)return 1}return 0};
+/* märksõna leidmine: "a/b" = üks neist, "a&b" = mõlemad, "3of:a|b|c" = vähemalt 3, "w:sõna" = terve sõna */
+const has=(t,s)=>s.startsWith('w:')?t.includes(' '+norm(s.slice(2))+' '):t.includes(norm(s));
+const hit=(t,st)=>{const m=st.match(/^(\d)of:(.*)$/);if(m)return m[2].split('|').filter(s=>has(t,s)).length>=+m[1];return st.split('&').every(p=>p.split('/').some(s=>has(t,s)))};
+
+const LUNK=[
+[0,"Etruskid elasid Apenniini poolsaare {loodeosas|loodes|loode osas} – piirkonnas nimega {Etruuria|Etruria}."],
+[0,"Roomlased võtsid etruskidelt üle {tähestiku|tähestik} ja {gladiaatorivõitlused|gladiaatorid|gladiaatorite võitlused}."],
+[0,"Legendi järgi rajas Rooma linna {Romulus} aastal {753} eKr."],
+[0,"Rooma linn asus {Tiberi|Tiber} jõe ääres."],
+[0,"Aastal {509} eKr aeti välja viimane kuningas ja algas {vabariik|vabariigi aeg}."],
+[1,"Rooma aadlikke nimetati {patriitsideks|patriitsid}, lihtrahvast {plebeideks|plebeid}."],
+[1,"Vabariigis valiti ametnikud {üheks|1|ühe} aastaks."],
+[1,"Riiki ja sõjaväge juhtisid kaks {konsulit|konsulid|konsul}."],
+[1,"Kohut mõistis {preetor}, kodanike nimekirju pidas {tsensor}."],
+[1,"Plebeide huve kaitses {rahvatribuun|tribuun}, kellel oli {vetoõigus|veto|keelamisõigus}."],
+[1,"Hädaolukorras sai täisvõimu {diktaator} kuni {6|kuueks|kuus} kuuks."],
+[1,"Endistest kõrgetest ametnikest koosnes {senat}."],
+[1,"Ametnikke valis ja seadusi võttis vastu {rahvakoosolek}."],
+[1,"Vallutatud rahvaid hoiti lõhestatuna põhimõttel „jaga ja {valitse}“."],
+[1,"Vallutatud ala väljaspool Itaaliat oli {provints}, mida juhtis {asehaldur|kuberner|prokonsul}."],
+[2,"Julius Caesar vallutas {Gallia} ja ta tapeti aastal {44} eKr."],
+[2,"Rooma esimene keiser oli {Augustus|Octavianus|Oktavianus} alates aastast {27} eKr."],
+[2,"Rooma sõjaväe põhiüksus oli {leegion} – umbes {5000|viis tuhat|5 000} jalaväelast."],
+[2,"Hadrianuse vall rajati {Britanniasse|Britannia|Britannias} põhjapiiri kaitseks."],
+[2,"Orjad olid enamasti {sõjavangid|vangid} ja neil polnud õigusi."],
+[2,"Idaprovintsides kõneldi {kreeka} keelt, läänes levis {ladina} keel."],
+[3,"Rooma peajumal oli {Jupiter|Juppiter}, kelle kreeka vaste on {Zeus}."],
+[3,"Rooma merejumal oli {Neptunus|Neptun}, sõjajumal {Mars}."],
+[3,"Armastuse jumalanna {Venus|Veenus} vastab kreeka jumalannale {Aphrodite|Afrodite}."],
+[3,"Tarkuse jumalanna oli {Minerva}, kreeka keeles {Athena|Atena|Athene}."],
+[3,"Gladiaatorid võitlesid {Colosseumis|Colosseum|Kolosseumis|Koloseumis}, vankrite võidusõite peeti {Circus Maximuses|Circus Maximus}."],
+[3,"Kõigi jumalate tempel oli {Panteon|Pantheon}."],
+[3,"Linna tõid värsket vett {akveduktid|akvedukt}."],
+[3,"Rikas roomlane elas linnas majas nimega {domus}, vaesed aga üürimajades – {insulae|insula|insulad}."],
+[3,"Üürimaju ohustasid {tulekahjud|tulekahju|põlengud} ja {kokkuvarisemine|varisemine}."],
+[3,"Valitsejad jagasid rahvale „{leiba} ja tsirkust“."],
+[3,"Aastal {79} pKr mattis vulkaan {Vesuuv|Vesuvius} Pompei tuha alla."],
+[4,"Kristlus tekkis {Palestiinas|Palestiina|Juudamaal}."],
+[4,"Jeesuse jüngreid kutsutakse {apostliteks|apostlid}, usu pärast surnud kristlasi {märtriteks|märtrid}."],
+[4,"Kristlasi kiusati taga, sest nad ei austanud {keisrit|keiser} jumalana."],
+[4,"Aastal {313} andis keiser {Constantinus|Konstantin} Milano ediktiga kristlastele usuvabaduse."],
+[4,"Aastal {395} jagunes riik kaheks; Ida-Rooma pealinn oli {Konstantinoopol|Constantinopolis|Konstantinopol}."],
+[4,"Suure rahvasterände ajal tungisid Rooma aladele {germaanlased|germaanid|germaani hõimud}, keda tõukasid edasi {hunnid}."],
+[4,"Aastal {476} kukutas {Odoaker|Odoacer} viimase Lääne-Rooma keisri."]];
+
+const SHORT=[
+[0,"Kes rajas legendi järgi Rooma?",["Romulus"]],
+[0,"Kes oli Romuluse kaksikvend?",["Remus"]],
+[0,"Mis jõe ääres asub Rooma?",["Tiber","Tiberi jõgi","Tiberi"]],
+[0,"Kes elasid Apenniini poolsaare loodeosas?",["etruskid","etrusk"]],
+[0,"Kes oli Rooma viimane kuningas?",["Tarquinius Uhke","Tarquinius","Tarquinius Superbus"]],
+[1,"Kuidas nimetati Rooma aadlikke?",["patriitsid","patriits"]],
+[1,"Kuidas nimetati Rooma lihtrahvast?",["plebeid","plebei"]],
+[1,"Mitu konsulit oli korraga?",["kaks","2"]],
+[1,"Mitmeks aastaks valiti vabariigis ametnikud?",["üks","1","üheks","1 aasta","üheks aastaks","üks aasta"]],
+[1,"Milline ametnik mõistis kohut?",["preetor"]],
+[1,"Milline ametnik kaitses plebeide huve?",["rahvatribuun","tribuun"]],
+[1,"Kes sai hädaolukorras täisvõimu?",["diktaator"]],
+[1,"Mitmeks kuuks sai diktaator võimu?",["6","kuus","kuueks"]],
+[1,"Kuidas nimetati Rooma vallutatud ala väljaspool Itaaliat?",["provints"]],
+[1,"Mis oli Rooma esimene provints?",["Sitsiilia"]],
+[2,"Millise maa vallutas Julius Caesar?",["Gallia"]],
+[2,"Mis aastal tapeti Julius Caesar? (ainult arv)",["44"]],
+[2,"Kes oli Rooma esimene keiser?",["Augustus","Octavianus","Oktavianus"]],
+[2,"Kuidas nimetati Rooma sõjaväe põhiüksust?",["leegion"]],
+[2,"Millisesse provintsi rajati Hadrianuse vall?",["Britannia","Britanniasse"]],
+[2,"Mis keelt räägiti idaprovintsides?",["kreeka","kreeka keel","kreeka keelt"]],
+[2,"Mis keel levis lääneprovintsides?",["ladina","ladina keel"]],
+[3,"Kuidas nimetati vaeste mitmekorruselisi üürimaju?",["insulae","insula","insulad"]],
+[3,"Kuidas nimetati rikka roomlase linnamaja?",["domus"]],
+[3,"Milline vulkaan mattis Pompei?",["Vesuuv","Vesuvius"]],
+[3,"Mis aastal hävis Pompei? (ainult arv)",["79"]],
+[3,"Kuidas nimetati Rooma linna keskväljakut?",["foorum","forum"]],
+[3,"Lõpeta ütlus: „Leiba ja …“",["tsirkust","tsirkus"]],
+[4,"Kus tekkis kristlus?",["Palestiina","Palestiinas","Juudamaa"]],
+[4,"Kuidas nimetati Jeesuse jüngreid?",["apostlid","apostel"]],
+[4,"Kuidas nimetati usu pärast surnud kristlasi?",["märtrid","märter"]],
+[4,"Milline keiser andis kristlastele usuvabaduse?",["Constantinus","Konstantin","Constantinus Suur"]],
+[4,"Mis linna järgi on nime saanud 313. aasta edikt?",["Milano","Milaano","Mediolanum"]],
+[4,"Kes rajas Konstantinoopoli?",["Constantinus","Konstantin","Constantinus Suur"]],
+[4,"Mis oli Ida-Rooma pealinn?",["Konstantinoopol","Constantinopolis","Konstantinopol"]],
+[4,"Mis oli Lääne-Rooma pealinn?",["Rooma"]],
+[4,"Milline rahvas vallandas suure rahvasterände?",["hunnid","hunn"]],
+[4,"Kes kukutas viimase Lääne-Rooma keisri?",["Odoaker","Odoacer"]],
+[4,"Kes oli viimane Lääne-Rooma keiser?",["Romulus Augustulus","Augustulus"]]];
+
+/* pikkade vastuste märksõnad (iga rida = üks oluline mõte) */
+const KW=[
+[["asukoht: poolsaare loodeosa / Etruuria","loode","etruuria","toscana"],["põllundus","põllu","maaharim"],["metallitöö","metall","raud","pronks"],["kaubandus","kaub","kaupl"],["meresõit","meresõi","laev"]],
+[["tähestik","tähest","kirjat"],["templiehitus","templ"],["kaar ja võlv","kaar","võlv"],["gladiaatorivõitlused","gladiaat"],["ennustamine","ennust"],["toga / võimumärgid","toga","fass","märgi"]],
+[["753","753"],["Romulus","romul"],["eKr","ekr","e kr","enne kristust"]],
+[["509","509"],["viimane kuningas aeti välja","kuning","tarquin"],["eKr","ekr","e kr","enne kristust"]],
+[["patriitsid = aadel, rikkad","aadel","aadli","rikka","maaomanik"],["plebeid = lihtrahvas","lihtrahv","talupo","käsitöö","vaes"],["plebeidel alguses poliitilisi õigusi polnud","õigus"],["plebeid said hiljem õigused / tribuunid","tribuun","võrd","hiljem"]],
+[["valitud ametnikud","ametnik","konsul"],["1 aastaks","aasta"],["senat","senat"],["rahvakoosolek","rahvakoos"],["võim oli jagatud","jaga","kontroll","keegi"]],
+[["konsul: juhtis riiki ja sõjaväge","sõjav","juhtis riik","riiki juht"],["preetor: kohus","kohu","kohtu"],["tsensor: nimekirjad, kombed","nimekir","loendus","komb","kõlbl"],["rahvatribuun: plebeide kaitse, veto","pleb","veto"],["diktaator: täisvõim hädaolukorras, 6 kuud","6 kuu","kuus kuu","kuueks","täisvõim","ainuvõim","häda"]],
+[["senat: endised ametnikud / aadlikud","endis","aadli","ametnik"],["senat: välispoliitika, rahandus","välispol","rahand","raha","nõu"],["rahvakoosolek: kõik kodanikud","kodanik"],["rahvakoosolek valis ametnikke","vali"],["rahvakoosolek võttis vastu seadusi","seadus"]],
+[["vallutatud rahvad","vallut"],["erinevad õigused / privileegid","erinev","privileeg","kodakond","õigus"],["et nad ei ühineks Rooma vastu","ühin","vastu","lõhest"]],
+[["vallutatud ala","vallut"],["väljaspool Itaaliat","väljaspool","itaalia"],["valitses asehaldur","asehald","kuberner","prokonsul","valitse"],["elanikud maksid makse","maks"]],
+[["väejuht ja poliitik","väejuht","poliitik","kindral","sõjaväe"],["vallutas Gallia","gallia"],["sai diktaatoriks","diktaator"],["tapeti 44 eKr","44","tape","mõrv"],["kardeti, et temast saab kuningas","kuning","vabariig"]],
+[["Augustus (Octavianus)","august","octavian","oktavian"],["27 eKr","27"]],
+[["vabariik: valitud ametnikud","ametnik","valit"],["vabariik: senat ja rahvakoosolek","senat","rahvakoos"],["keisririik: kogu võim keisri käes","keisri","ainuvalits","ühe inimese","üks inimene"]],
+[["sõjaväeüksus","üksus","sõjav"],["u 5000 meest","5000","6000","viis tuhat"],["jalaväelased / sõdurid","jalav","sõdur","leegionär"],["distsipliin / hea relvastus","distsipl","relvast","väljaõp"]],
+[["Britannia","britann"],["põhjapiir","põhja"],["kaitse hõimude rünnakute eest","kaits","rünna","hõim","barbar"]],
+[["põllutööd","põllu","põld"],["kaevandused","kaevand"],["ehitus","ehit"],["majapidamine / teenrid","majapid","teen","kodu"],["gladiaatorid","gladiaat"],["orjadel polnud õigusi","õigus","omand"]],
+[["ida oli rikkam","rikka"],["idas kreeka keel ja kultuur","kreeka"],["idas palju vanu linnu","linn"],["lääs vaesem, maalisem","vaese","maalis"],["läänes ladina keel","ladina"]],
+[["Jupiter – Zeus","jupi/juppi&zeus"],["Juno – Hera","juno&hera"],["Neptunus – Poseidon","neptun&poseid"],["Mars – Ares","mars&ares"],["Venus – Aphrodite","venus/veenus&aphrod/afrod"],["Minerva – Athena","minerv&athen/aten"],["Apollo – Apollon","apollo"],["Diana – Artemis","diana&artemis"],["Vulcanus – Hephaistos","vulca/vulka&hephai/hefai"],["Ceres – Demeter","ceres/tseres&demeter"],["Bacchus – Dionysos","bacch/bakh&dionys/dionüs"],["Mercurius – Hermes","mercur/merkur&hermes"],["tegevusalad (nt sõda, meri, armastus)","3of:sõda|meri|armast|tark|jaht|vein|kaub|abielu|sepp|tuli|vilja|päike|kunst|peajumal|äike|taevas"]],
+[["Colosseum – gladiaatorivõitlused","colos/kolos/koloss&gladiaat"],["Circus Maximus – vankrite võidusõidud","circus/tsirkus&vank/võidusõi"],["Panteon – kõigi jumalate tempel","pante/panthe&jumal"],["termid – avalikud vannid","term&vann/saun/pese"],["akveduktid – vesi linna","akveduk/akvaduk&vesi/vee/vett"],["foorum – keskväljak, turg","foorum/forum&väljak/turg/kesk/poliit"]],
+[["rikkad: domus / villa","domus","villa","eramu","oma maja"],["rikastel mugavused (siseõu, vesi, põrandaküte)","siseõu","aatrium","atrium","põrandaküt","mosaiik","aed","jooksev vesi","veevärk"],["vaesed: üürimajad (insulae)","insula","üürimaj","korruse"],["vaestel kitsas, külm, ilma veeta","kitsas","külm","pime","väike","ilma vee","vett ei","mustus"]],
+[["gladiaatorivõitlused","gladiaat"],["vankrite võidusõidud","vank","võidusõi"],["termid","term","saun","vann"],["teater","teat"],["„leiba ja tsirkust“","leib","tsirkus"]],
+[["tulekahjud","tule","põleng","tuli","põle"],["kokkuvarisemine","varise","kukk","lagun"]],
+[["79 pKr","79"],["Vesuuv","vesuu","vesuv","vulkaan"],["mattus tuha alla","tuha","tuhk","pimss"]],
+[["linn säilis tuha all","säili","konserv","tuha","tuhk"],["näeme roomlaste igapäevaelu","igapäev","eluolu","kuidas nad elasid","kuidas roomlased elasid","elust"]],
+[["ladina keel / tähestik","ladina","tähest"],["Rooma õigus","õigus","seadus"],["teed","teed","teede"],["akveduktid, veevärk","akveduk","veevärk","kanalisats"],["kaar, võlv, kuppel","kaar","võlv","kuppel"],["betoon","betoon"],["kalender","kalend"]],
+[["Palestiina","palestiin","juudamaa","judea","iisrael"],["Jeesus – kristluse rajaja","rajaja","rajas","alusepan","looja","jutlust"],["Jumala Poeg / Messias","jumala poeg","jumalapoeg","messias","kristus"]],
+[["üks Jumal","üks jumal","ühte jumal","ainus jumal"],["ligimesearmastus","ligimes","armast"],["andestamine","andest"],["aita vaeseid ja nõrku / võrdsus","vaes","nõrk","võrd","aita"],["igavene elu","igavene","pärast surma","taevas"]],
+[["apostlid – Jeesuse jüngrid","jüngr","järgi","õpilas"],["apostlid levitasid õpetust","levit","kuulut"],["märtrid – surid usu pärast","surid","surn","hukat","tapeti","surm"]],
+[["ei austanud keisrit jumalana","keisr"],["ei ohverdanud Rooma jumalatele","jumal","ohver"],["peeti ohtlikuks / riigi vaenlasteks","vaenla","ohtlik","kahtlus","salaja","süüdist"]],
+[["313 pKr","313"],["keiser Constantinus","constantin","konstantin"],["kristlastele usuvabadus","vabadus","lubat","luba","ei kiusa","seadusl"]],
+[["Constantinus Suur","constantin","konstantin"],["330 pKr","330","324"],["Bosporuse ääres / Byzantion","bospor","byzan","bütsan","istanbul"]],
+[["395 pKr","395"],["Lääne-Rooma pealinn Rooma","pealinn/lääne&w:rooma","ravenna","milano"],["Ida-Rooma pealinn Konstantinoopol","konstantinoop","constantinop"]],
+[["4.–6. sajandil","sajand","375","46","4 6"],["germaani hõimud","germaan","goot","vandaal","frang"],["tungisid Rooma aladele","tungi","liik","ränd","rooma ala","sisse"],["hunnide surve","hunn"]],
+[["476 pKr","476"],["Odoaker","odoak","odoac"],["kukutas viimase keisri (Romulus Augustulus)","augustul","kukut","viimase keisri","viimane keiser","troonilt"]]];
+const NEED={17:9,24:4};
+
+function lunkItem(ix){const[s,txt]=LUNK[ix];const bl=[];
+const html=txt.replace(/\{([^}]+)\}/g,(m,g)=>{const alts=g.split('|');bl.push(alts);const w=Math.min(16,Math.max(5,alts[0].length+2));return`<input class=bl style="width:${w}ch" autocomplete=off autocapitalize=off spellcheck=false aria-label="lünk ${bl.length}">`});
+return{key:'ln:'+ix,sec:s,pts:bl.length,q:txt.replace(/\{([^}|]+)[^}]*\}/g,'<b>$1</b>'),a:'',part:'Lünktekst',render(el,done){
+el.innerHTML=`<p class=mut style="margin:0">Täida lüngad (Enter viib järgmisse lünka)</p><p class=lt2>${html}</p><button class="btn pri w" data-s>Kontrolli</button><div class=fbk></div>`;
+const ins=$$('.bl',el);setTimeout(()=>ins[0].focus({preventScroll:true}),60);let d=0;
+const go=()=>{if(d)return;if(ins.every(x=>!x.value.trim())){shake(ins[0]);return}d=1;$('[data-s]',el).remove();let sc=0,ty=0;
+ins.forEach((x,k)=>{const m=match(x.value,bl[k]);x.disabled=true;if(m){sc++;x.classList.add(m===2?'y':'w');if(m===1){ty++;x.insertAdjacentHTML('afterend',`<span class=cor>${bl[k][0]}</span>`)}}else{x.classList.add('n');x.insertAdjacentHTML('afterend',`<span class=cor>${bl[k][0]}</span>`)}});
+$('.fbk',el).innerHTML=fbx(sc===bl.length?'ok':sc?'warn':'bad',`<b>${sc} / ${bl.length}</b> lünka õigesti.${ty?' Kollased on õiged, aga kontrolli kirjapilti.':''}`);done(sc)};
+ins.forEach((inp,k)=>inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(k<ins.length-1)ins[k+1].focus();else go()}});
+$('[data-s]',el).onclick=go}}}
+
+function shortItem(q,alts,sec){return{key:'sa:'+q,sec,pts:1,q,a:`<b>${alts[0]}</b>`,part:'Lühivastused',render(el,done){
+el.innerHTML=`<p class=mut style="margin:0">Kirjuta vastus</p><h2 class=qh>${q}</h2><input class=inp autocomplete=off autocapitalize=off spellcheck=false placeholder="Vastus"><button class="btn pri w" data-s style="margin-top:10px">Kontrolli</button><div class=fbk></div>`;
+const inp=$('input',el);setTimeout(()=>inp.focus({preventScroll:true}),60);let d=0;
+const go=()=>{if(d)return;if(!inp.value.trim()){shake(inp);return}d=1;inp.disabled=true;$('[data-s]',el).remove();const m=match(inp.value,alts);
+$('.fbk',el).innerHTML=m===2?fb('ok',''):m===1?fbx('warn',`<b>Õige!</b> Kirjuta täpselt nii: <b>${alts[0]}</b>`):fb('bad',`Õige vastus: <b>${alts[0]}</b>.`);done(m?1:0)};
+$('[data-s]',el).onclick=go;inp.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();go()}}}}}
+
+function writeItem(i){const[s,q,a]=QA[i],P=KW[i],need=NEED[i]||Math.max(1,Math.ceil(P.length*.6));return{key:'wr:'+i,i,sec:s,pts:2,q,a,part:'Pikad vastused',render(el,done,adj){
+el.innerHTML=`<p class=mut style="margin:0">Kirjuta vastus nagu kontrolltöös. Kontrollin, kas olulised märksõnad on olemas.</p><h2 class=qh>${q}</h2><textarea rows=5 placeholder="Sinu vastus…"></textarea><div class=row2 style="margin-top:0"><button class="btn ghost" data-k>Ei tea</button><button class="btn pri" data-s>Kontrolli</button></div><div class=out></div>`;
+const ta=$('textarea',el);setTimeout(()=>ta.focus({preventScroll:true}),60);let d=0;
+const fin=skip=>{if(d)return;const raw=ta.value.trim();if(!skip&&raw.length<2){shake(ta);return}d=1;ta.readOnly=true;$('.row2',el).remove();
+const t=' '+norm(raw)+' ',res=P.map(p=>[p[0],!skip&&p.slice(1).some(st=>hit(t,st))]),h=res.filter(r=>r[1]).length;
+const pts=h>=need?2:h>0&&h>=Math.ceil(need/2)?1:0;
+if(pts===2&&!S.known.includes(i)){S.known.push(i);save()}
+$('.out',el).innerHTML=(skip?fbx('bad','Pole hullu – loe näidisvastus läbi. See küsimus tuleb hiljem tagasi.'):fbx(pts===2?'ok':pts?'warn':'bad',`${pts===2?'<b>Hästi!</b>':pts?'<b>Osaliselt.</b>':'<b>Jäi puudu.</b>'} Leidsin ${h} / ${P.length} olulist mõtet → <b>${pts} / 2 p</b>`))+
+`<ul class=kw>${res.map(([l,o])=>`<li class=${o?'y':'n'}>${ic(o?'check':'x')}<span>${l}</span></li>`).join('')}</ul><p class=mut style="margin:14px 0 6px">Näidisvastus</p><div class=mv>${a}</div>${pts<2&&!skip?`<button class="btn ghost w" data-o>Minu vastus oli tegelikult õige → 2 p</button>`:''}`;
+const o=$('[data-o]',el);if(o)o.onclick=()=>{o.remove();adj(2);if(!S.known.includes(i)){S.known.push(i);save()}};
+done(pts)};
+$('[data-s]',el).onclick=()=>fin(0);$('[data-k]',el).onclick=()=>fin(1)}}}
+
+const GALT={Jupiter:['Juppiter'],Venus:['Veenus'],Neptunus:['Neptun'],Mercurius:['Merkuur','Merkurius'],Aphrodite:['Afrodite'],Athena:['Athene','Atena'],Hephaistos:['Hefaistos'],Dionysos:['Dionysus'],Apollo:['Apollon'],Apollon:['Apollo'],Bacchus:['Bakhus'],Vulcanus:['Vulkanus'],Pluto:['Pluton'],Colosseum:['Kolosseum','Koloseum'],Panteon:['Pantheon'],Foorum:['Forum'],Akveduktid:['Akvedukt'],Rahvatribuun:['Tribuun'],'Circus Maximus':['Tsirkus Maksimus']};
+const al=x=>[x,...(GALT[x]||[])];
+const SHORTS=SHORT.map(x=>shortItem(x[1],x[2],x[0]));
+const TYPED_GEN=[...J.map(j=>shortItem(`Kirjuta kreeka vaste: ${j[0]}`,al(j[1]),3)),...J.map(j=>shortItem(`Kirjuta Rooma nimi: ${j[1]}`,al(j[0]),3)),...J.map(j=>shortItem(`Milline Rooma jumal: ${j[2]}?`,al(j[0]),3)),...A.map(x=>shortItem(`Milline ametnik: ${x[1].toLowerCase()}?`,al(x[0]),1)),...E.map(x=>shortItem(`Mis ehitis: ${x[1].toLowerCase()}?`,al(x[0]),3))];
+const LUNKS=LUNK.map((_,i)=>lunkItem(i));
+const WRITES=QA.map((_,i)=>writeItem(i));
+
 
 const X=lo=>(lo-5)*37.75,Yy=la=>(46.5-la)*50;
 const P=([lo,la])=>[X(lo),Yy(la)];
@@ -408,7 +593,7 @@ const PL=[
 {n:'Sardiinia',k:'land',id:'sa',lp:[9.1,38.45],f:'Suur saar Korsikast lõunas. Koos Korsikaga üks Rooma esimestest provintsidest.'},
 {n:'Sitsiilia',k:'land',id:'si',lp:[14.05,37.6],on:'land',fs:17,f:'Suurim saar „saapa ninas“. Rooma esimene provints (241 eKr, pärast I Puunia sõda).'},
 {n:'Apenniini poolsaar',k:'land',id:'it',lp:[13.65,42.3],r:48,on:'land',fs:18,f:'Saapakujuline poolsaar (Itaalia), kus asus Rooma. Etruskid elasid selle loodeosas.'},
-{n:'Rooma',k:'pt',c:[12.5,41.9],lp:[12.25,41.62],a:'end',f:'Rooma linn Tiberi jõe ääres, poolsaare läänerannikul. Legendi järgi rajatud 753 eKr.'},
+{n:'Rooma',k:'pt',c:[12.5,41.9],lp:[12.25,41.62],a:'end',f:'Rooma linn poolsaare lääneosas, Tiberi jõe ääres, merest umbes 25 km kaugusel. Legendi järgi rajatud 753 eKr.'},
 {n:'Sürakuusa',k:'pt',c:[15.29,37.07],lp:[15.55,36.92],a:'start',f:'Kreeka koloonia Sitsiilia idarannikul. Seal elas Archimedes; Rooma vallutas linna 212 eKr.'}];
 const CTX=[['GALLIA',[6.1,45.3]],['ALPID',[9.8,46.05]],['KREEKA',[21.9,40.6],'end'],['AAFRIKA',[7.6,35.7]]];
 
@@ -442,23 +627,22 @@ else msg=`Õige vastus: <b>${t.n}</b>.`;
 $('.fbk',el).innerHTML=fb(ty,msg);done(g)};
 $('[data-s]',el).onclick=go;inp.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();go()}}}}}}}
 
-const REG={};[...Object.values(POOLS).flat(),...YRS,...PL.map(t=>mapItem(t,'type')),...QA.map((_,i)=>openItem(i))].forEach(it=>REG[it.key]=it);
+const REG={};[...Object.values(POOLS).flat(),...YRS,...PL.map(t=>mapItem(t,'type')),...QA.map((_,i)=>openItem(i)),...SHORTS,...TYPED_GEN,...LUNKS,...WRITES].forEach(it=>REG[it.key]=it);
 const mixed=n=>{const ps=Object.values(POOLS).map(p=>sh(p)),out=[];let i=0;while(out.length<n){const p=ps[i++%ps.length];if(p.length)out.push(p.pop())}return sh(out)};
 /* nutikas harjutus: kõige nõrgemad asjad igast liigist, segamini */
 const weakest=(arr,n)=>sh(arr).sort((a,b)=>box(a.key)-box(b.key)).slice(0,n);
-const smart=()=>{const qa=QA.map((_,i)=>i).filter(i=>!S.known.includes(i)).map(openItem);
-const mcs=Object.values(POOLS).flat();const wr=mcs.filter(x=>S.wrong[x.key]);
-return sh([...weakest(PL.map(t=>mapItem(t,'type')),3),...weakest(YRS,3),...weakest(qa.length?qa:QA.map((_,i)=>openItem(i)),3),...sh(wr).slice(0,3),...weakest(mcs.filter(x=>!S.wrong[x.key]),6-Math.min(3,wr.length))])};
+const smart=()=>{const mcs=Object.values(POOLS).flat(),wr=mcs.filter(x=>S.wrong[x.key]),wk=WRITES.filter(x=>!S.known.includes(x.i));
+return sh([...weakest(PL.map(t=>mapItem(t,'type')),3),...weakest(YRS,2),...weakest(LUNKS,3),...weakest([...SHORTS,...TYPED_GEN],3),...weakest(wk.length?wk:WRITES,2),...(wr.length?sh(wr).slice(0,2):weakest(mcs,2))])};
 
 /* ---------- küsimuste mootor ---------- */
 function run(items,title,o={}){let i=0,sc=0,max=0;const miss=[],parts={};
 const back=o.back||(()=>go(cur));
-const step=()=>{if(i>=items.length)return end();const it=items[i];
+const step=()=>{if(i>=items.length)return end();const it=items[i],pk=it.part||(o.parts?'Valikvastused':title);let last=0;
 main.innerHTML=`<div class=qbar><button class=x id=qx aria-label="Lõpeta">${ic('x')}</button><div class=prog><i style="width:${i/items.length*100}%"></i></div><span class=pts id=pts>${sc} p</span></div><p class=kick><span>${o.parts&&it.part?it.part:title}</span><span>${i+1} / ${items.length}</span></p><div id=it class=in></div><div id=nx></div>`;
 $('#qx').onclick=()=>i===0?back():ask('Kas lõpetad? Selle vooru tulemus läheb kaotsi.',back,'Lõpeta');
-it.render($('#it'),p=>{sc+=p;max+=it.pts;const pk=it.part||(o.parts?'Valikvastused':title);parts[pk]=parts[pk]||[0,0];parts[pk][0]+=p;parts[pk][1]+=it.pts;if(p<it.pts)miss.push(it);mark(it.key,p===it.pts);$('#pts').textContent=sc+' p';
+it.render($('#it'),p=>{last=p;sc+=p;max+=it.pts;parts[pk]=parts[pk]||[0,0];parts[pk][0]+=p;parts[pk][1]+=it.pts;if(p<it.pts)miss.push(it);mark(it.key,p===it.pts);$('#pts').textContent=sc+' p';
 $('#nx').innerHTML=`<button class="btn pri w" id=nb style="margin-top:14px">${i+1<items.length?'Edasi':'Vaata tulemust'}${ic('arrow')}</button>`;$('#nb').onclick=()=>{i++;step();scrollTo(0,0)};
-const n=$('#nb');n.focus({preventScroll:true});setTimeout(()=>{const r=n.getBoundingClientRect();if(r.bottom>innerHeight-80)scrollBy({top:r.bottom-innerHeight+96,behavior:'smooth'})},60)})};
+const n=$('#nb');n.focus({preventScroll:true});setTimeout(()=>{const r=n.getBoundingClientRect();if(r.bottom>innerHeight-80)scrollBy({top:r.bottom-innerHeight+96,behavior:'smooth'})},60)},np=>{const dl=np-last;last=np;sc+=dl;parts[pk][0]+=dl;if(np===it.pts){const x=miss.indexOf(it);if(x>=0)miss.splice(x,1)}mark(it.key,np===it.pts);$('#pts').textContent=sc+' p'})};
 const end=()=>{const pct=max?Math.round(sc/max*100):0,rec=o.key?best(o.key,sc,max):false;
 const msg=pct===100?'Täiuslik! Kõik õige.':pct>=85?'Väga hea – peaaegu valmis.':pct>=60?'Hea – vaata vead üle ja korda neid.':'Pole hullu – vaata allpool õiged vastused üle ja proovi uuesti.';
 const pk=Object.keys(parts);
@@ -478,6 +662,7 @@ function go(t){setTab(t);V[t]();scrollTo(0,0)}
 const wrongKeys=()=>Object.keys(S.wrong).filter(k=>REG[k]);
 const startSmart=()=>{setTab('quiz');const r=()=>run(smart(),'Nutikas harjutus',{parts:true,again:r,back:()=>go('quiz')});r()};
 const startWrong=()=>{setTab('quiz');run(sh(wrongKeys().map(k=>REG[k])).slice(0,20),'Vigade kordamine',{parts:true,back:()=>go('quiz')})};
+const startWrite=()=>{setTab('quiz');const r=()=>run(weakest(WRITES,6),'Kirjuta pikk vastus',{key:'write',again:r,back:()=>go('quiz')});r()};
 const startYears=()=>{setTab('quiz');run(sh(YRS),'Aastaarvud',{key:'years',back:()=>go('quiz')})};
 const startMap=mode=>{setTab('map');const nm={find:'Leia kaardilt',name:'Nimeta koht',type:'Kirjuta nimi'}[mode];const r=()=>run(sh(PL).map(t=>mapItem(t,mode)),nm,{key:'map-'+mode,again:r,back:()=>go('map')});r()};
 const mastery=()=>{const m=SEC.map((s,si)=>{const ids=QA.map((x,i)=>[x,i]).filter(([x])=>x[0]===si).map(([,i])=>i);return[`${ROM[si]}. ${s}`,ids.filter(i=>S.known.includes(i)).length,ids.length]});
@@ -488,6 +673,7 @@ if(S.best['map-find']==null)return{t:'Alusta kaardist',s:'10 kohta – kiire võ
 if(S.known.length<QA.length/2)return{t:'Mälukaardid',s:`${QA.length-S.known.length} küsimust veel selgeks teha.`,go:()=>go('cards')};
 if((S.best['map-type']||0)<100)return{t:'Kirjuta kaardinimed',s:'Nagu kontrolltöös – nimed õigesti kirjutatud.',go:()=>startMap('type')};
 if((S.best.years||0)<100)return{t:'Kirjuta aastaarvud',s:'6 aastaarvu koos eKr / pKr-ga.',go:startYears};
+if(S.best.write==null)return{t:'Kirjuta pikki vastuseid',s:'Kirjutad vastuse ise, kontrollin märksõnu – nagu KT-s.',go:startWrite};
 if(S.known.length<QA.length)return{t:'Nutikas harjutus',s:'Segu sellest, mida sa veel kõige halvemini oskad.',go:startSmart};
 return{t:'Tee proovi-KT',s:'Kõik on harjutatud – kontrolli end!',go:()=>go('kt')}};
 
@@ -503,8 +689,9 @@ const cnt=si=>`${QA.filter((x,i)=>x[0]===si&&S.known.includes(i)).length}/${QA.f
 const draw=()=>{const nq=norm(qq);let h='';
 if((f==='a'||f==='y')&&!nq)h+=`<h3 class=sec><span class=rn>${ic('cal')}</span>Aastaarvud</h3><div class=tlc>${Y.map(([y,e])=>{const[a,b]=y.split(' ');return`<div class=tli><b>${a}<small>${b}</small></b><span>${e}</span></div>`}).join('')}</div>`;
 if(f!=='y')SEC.forEach((s,si)=>{if(typeof f==='number'&&f!==si)return;const rows=QA.map((x,i)=>[x,i]).filter(([x,i])=>x[0]===si&&(f!=='u'||!S.known.includes(i))&&(!nq||norm(x[1]+' '+strip(x[2])).includes(nq)));if(!rows.length)return;
-h+=`<h3 class=sec><span class=rn>${ROM[si]}</span>${s}<span class=c data-c=${si}>${cnt(si)}</span></h3>`+rows.map(([x,i])=>{const k=S.known.includes(i);return`<details class="qa${k?' k':''}" ${nq?'open':''}><summary><span class=dot>${ic('check')}</span><span>${x[1]}</span>${ic('chev','cv')}</summary><div class=ans>${x[2]}<button class=mk data-i=${i}>${k?ic('check')+'Oskan':'Märgi: oskan'}</button></div></details>`}).join('')});
+h+=`<h3 class=sec><span class=rn>${ROM[si]}</span>${s}<span class=c data-c=${si}>${cnt(si)}</span></h3>`+rows.map(([x,i])=>{const k=S.known.includes(i);return`<details class="qa${k?' k':''}" ${nq?'open':''}><summary><span class=dot>${ic('check')}</span><span>${x[1]}</span>${ic('chev','cv')}</summary><div class=ans>${x[2]}<div class=ql><button class=mk data-i=${i}>${k?ic('check')+'Oskan':'Märgi: oskan'}</button><button class=mk2 data-w=${i}>${ic('pencil')}Harjuta kirjutades</button></div></div></details>`}).join('')});
 list.innerHTML=h||`<div class=empty>${f==='u'&&!nq?'Kõik küsimused on märgitud selgeks!':'Midagi ei leitud.'}</div>`;
+$$('.mk2',list).forEach(b=>b.onclick=()=>{setTab('quiz');run([writeItem(+b.dataset.w)],'Kirjuta vastus',{back:()=>go('learn')})});
 $$('.mk',list).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=b.closest('details');S.known=S.known.includes(i)?S.known.filter(k=>k!==i):[...S.known,i];save();const k=S.known.includes(i);d.classList.toggle('k',k);b.innerHTML=k?ic('check')+'Oskan':'Märgi: oskan';if(k)d.open=false;
 $$('[data-c]').forEach(c=>c.textContent=cnt(+c.dataset.c));$('#ms').innerHTML=mastery().map(([n,a,b,s])=>`<div class="bar${s?' sep':''}"><span>${n}</span><b>${a}/${b}</b><div class=tr><i style="width:${a/b*100}%"></i></div></div>`).join('')})};
 $('#q').oninput=e=>{qq=e.target.value;draw()};
@@ -534,18 +721,29 @@ menu()}
 
 function quizMenu(){const w=wrongKeys().length;
 const T=(id,icn,t,s,be,hot)=>`<button class="tile${hot?' hot':''}" id=${id}><span class=ii>${ic(icn)}</span><span class=tt><b>${t}</b><small>${s}</small></span>${be&&be!=='–'?`<span class=be>${be}</span>`:''}</button>`;
-main.innerHTML=`<h2 class=pt>Harjuta</h2><p class=lead>Kõige kasulikum on alustada ülevalt.</p>
-${T('sm','brain','Nutikas harjutus','Segu kaardist, aastatest ja küsimustest – valib need, mida sa kõige halvemini oskad.',null,1)}
+main.innerHTML=`<h2 class=pt>Harjuta</h2><p class=lead>Kõige kasulikum on alustada ülevalt. Kirjutamisharjutused on kontrolltööle kõige lähemal.</p>
+${T('sm','brain','Nutikas harjutus','Segu kõigest – valib need, mida sa kõige halvemini oskad.',null,1)}
 ${w?T('wr','retry',`Korda vigu (${w})`,'Kõik, millele vastasid viimati valesti.'):''}
+<h3 class=sec><span class=rn>${ic('pencil')}</span>Kirjuta ise</h3>
+<div class=grid2>${T('ln','blank','Lünktekst','Täida lüngad – 10 lauset.',pctS('lunk'))}${T('sa','pencil','Lühivastused','Kirjuta nimi, mõiste või arv – 15 küsimust.',pctS('short'))}</div>
+${T('wa','kt','Pikad vastused','6 kordamisküsimust: kirjutad vastuse, kontrollin märksõnu.',pctS('write'))}
+${T('wall','learn','Kõik 34 küsimust kirjalikult','Pikk harjutus – kõik kordamisküsimused järjest.',pctS('write-all'))}
+<p class=mut style="margin:6px 0 8px">Üks teema kirjalikult – lüngad, lühivastused ja pikad vastused:</p><div class="chips wr">${SEC.map((s,i)=>`<button class=chip data-w=${i}>${ROM[i]}. ${s}</button>`).join('')}</div>
 <h3 class=sec><span class=rn>${ic('cal')}</span>Aastaarvud</h3>
 <div class=grid2>${T('yt','pencil','Kirjuta aastaarvud','Nagu KT-s – ise kirjutades.',pctS('years'))}${T('or','timeline','Ajajoon','Pane 6 sündmust järjekorda.',pctS('order'))}</div>
-<h3 class=sec><span class=rn>${ic('quiz')}</span>Küsimused</h3>
+<h3 class=sec><span class=rn>${ic('quiz')}</span>Valikvastused</h3>
 <div class=grid2>${T('mx','shuffle','Kõik segamini','15 valikvastusega küsimust.',pctS('mix'))}${T('tv','tf','Õige või vale','Kiired väited, tüüpvead.',pctS('t-Õige/vale'))}</div>
 <p class=mut style="margin:6px 0 8px">Teemade kaupa:</p><div class="chips wr">${['Ametid','Jumalad','Ehitised','Aastad','Muu'].map(k=>`<button class=chip data-k="${k}">${k}</button>`).join('')}</div>`;
+const R=(f,t,k,p)=>{const r=()=>run(f(),t,{key:k,again:r,parts:p});r()};
 $('#sm').onclick=startSmart;if(w)$('#wr').onclick=startWrong;$('#yt').onclick=startYears;
 $('#or').onclick=()=>run([orderItem()],'Ajajoon',{key:'order'});
-$('#mx').onclick=()=>{const r=()=>run(mixed(15),'Kõik segamini',{key:'mix',again:r});r()};
-const topic=k=>{const r=()=>run(sh(POOLS[k]).slice(0,12),k,{key:'t-'+k,again:r});r()};
+$('#ln').onclick=()=>R(()=>weakest(LUNKS,10),'Lünktekst','lunk');
+$('#sa').onclick=()=>R(()=>sh([...weakest(SHORTS,10),...weakest(TYPED_GEN,5)]),'Lühivastused','short');
+$('#wa').onclick=startWrite;
+$('#wall').onclick=()=>R(()=>[...WRITES],'Kõik küsimused kirjalikult','write-all');
+$$('.chip[data-w]').forEach(b=>b.onclick=()=>{const si=+b.dataset.w;R(()=>[...sh(LUNKS.filter(x=>x.sec===si)),...sh(SHORTS.filter(x=>x.sec===si)),...WRITES.filter(x=>x.sec===si)],`${ROM[si]}. ${SEC[si]}`,'sec-'+si,true)});
+$('#mx').onclick=()=>R(()=>mixed(15),'Kõik segamini','mix');
+const topic=k=>R(()=>sh(POOLS[k]).slice(0,12),k,'t-'+k);
 $('#tv').onclick=()=>topic('Õige/vale');$$('.chip[data-k]').forEach(b=>b.onclick=()=>topic(b.dataset.k))}
 
 function mapView(){
@@ -566,13 +764,19 @@ $('#hd').onclick=()=>{const h=mw.classList.toggle('hid');$('#hd').innerHTML=h?ic
 $('#m1').onclick=()=>startMap('find');$('#m2').onclick=()=>startMap('name');$('#m3').onclick=()=>startMap('type')}
 
 function kt(){
+const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+const bestL=k=>`Parim tulemus: <b style="color:#f3c968">${pctS(k)}</b>${S.best[k]!=null?` (hinne ${grade(S.best[k])})`:''}`;
 main.innerHTML=`<h2 class=pt>Proovi-KT</h2><p class=lead>Terve kontrolltöö läbimäng – näed, kas oled valmis ja mis vajab veel kordamist.</p>
-<section class=panel><table class=ktt><tr><td>Kaart – kirjuta 10 kohanime</td><td>10 p</td></tr><tr><td>Aastaarvud – kirjuta 6 aastat</td><td>6 p</td></tr><tr><td>Valikvastustega küsimused</td><td>10 p</td></tr><tr><td>Avatud küsimused (hindad ise 0–2)</td><td>10 p</td></tr><tr><td><b>Kokku</b></td><td>36 p</td></tr></table>
-<button class="btn gold w" id=ks>Alusta ${ic('arrow')}</button><p class=sub style="margin:10px 0 0;font-size:14px">Umbes 15 minutit. Parim tulemus: <b style="color:#f3c968">${pctS('kt')}</b>${S.best.kt!=null?` (hinne ${grade(S.best.kt)})`:''}</p></section>
-<p class=mut style="margin-top:14px">Avatud küsimustel ole enda vastu aus – võrdle oma vastust näidisvastusega.<br>Ligikaudne hinne: 90% → 5 · 75% → 4 · 50% → 3 · 20% → 2.</p>`;
-$('#ks').onclick=start;
-function start(){const mcs=sh([...POOLS['Muu'],...POOLS['Ametid'],...POOLS['Ehitised'],...POOLS['Jumalad'],...POOLS['Õige/vale']]).slice(0,10).map(x=>({...x,part:'Valikvastused'}));
-run([...sh(PL).map(t=>mapItem(t,'type')),...sh(YRS),...mcs,...sh(QA.map((_,i)=>i)).slice(0,5).map(openItem)],'Proovi-KT',{key:'kt',grade:true,parts:true,again:start,back:kt})}}
+<section class=panel><h2>Lühike · u 15 min</h2><table class=ktt>${row('Kaart – kirjuta 10 kohanime','10 p')}${row('Aastaarvud – kirjuta 6 aastat','6 p')}${row('Valikvastused','10 p')}${row('Pikad vastused (5 küsimust)','10 p')}${row('<b>Kokku</b>','36 p')}</table>
+<button class="btn gold w" id=ks>Alusta lühikest ${ic('arrow')}</button><p class=sub style="margin:10px 0 0;font-size:14px">${bestL('kt')}</p></section>
+<section class=panel style="margin-top:14px"><h2>Pikk · u 35 min</h2><table class=ktt>${row('Kaart – kirjuta 10 kohanime','10 p')}${row('Aastaarvud – kirjuta 6 aastat','6 p')}${row('Lünktekst (8 lauset)','u 13 p')}${row('Lühivastused','10 p')}${row('Valikvastused','8 p')}${row('Pikad vastused (6 küsimust)','12 p')}${row('<b>Kokku</b>','u 60 p')}</table>
+<button class="btn gold w" id=kl>Alusta pikka ${ic('arrow')}</button><p class=sub style="margin:10px 0 0;font-size:14px">${bestL('ktl')}</p></section>
+<p class=mut style="margin-top:14px">Pikki vastuseid kontrollin märksõnade järgi. Kui vastasid tegelikult õigesti, aga mõni märksõna jäi leidmata, saad ise punktid juurde anda.<br>Ligikaudne hinne: 90% → 5 · 75% → 4 · 50% → 3 · 20% → 2.</p>`;
+const mcPick=n=>sh([...POOLS['Muu'],...POOLS['Ametid'],...POOLS['Ehitised'],...POOLS['Jumalad'],...POOLS['Õige/vale']]).slice(0,n).map(x=>({...x,part:'Valikvastused'}));
+const mapT=()=>sh(PL).map(t=>mapItem(t,'type'));
+const short=()=>run([...mapT(),...sh(YRS),...mcPick(10),...sh(WRITES).slice(0,5)],'Proovi-KT',{key:'kt',grade:true,parts:true,again:short,back:kt});
+const long=()=>run([...mapT(),...sh(YRS),...sh(LUNKS).slice(0,8),...sh(SHORTS).slice(0,10),...mcPick(8),...sh(WRITES).slice(0,6)],'Pikk proovi-KT',{key:'ktl',grade:true,parts:true,again:long,back:kt});
+$('#ks').onclick=short;$('#kl').onclick=long}
 
 const V={learn,cards,quiz:quizMenu,map:mapView,kt};
 $$('nav button').forEach(b=>b.onclick=()=>{const p=$('.prog i');if($('#it')&&p&&parseFloat(p.style.width)>0)ask('Kas lõpetad? Selle vooru tulemus läheb kaotsi.',()=>go(b.dataset.t),'Lõpeta');else go(b.dataset.t)});
